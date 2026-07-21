@@ -1954,13 +1954,10 @@ document.getElementById('rs-ok').onclick=()=>{
 document.getElementById('dt-close').onclick=()=>document.getElementById('detail-modal').classList.remove('on');
 document.querySelectorAll('.modal-bg').forEach(m=> m.onclick=e=>{ if(e.target===m) m.classList.remove('on'); });
 
-// 💡 뜻 힌트 버튼 이벤트 핸들러
+// 💡 뜻 힌트 버튼 (무한 재확인 가능!)
 document.getElementById('btn-hint').onclick = function(){
   if(!entry) return;
-  setFeedback(`💡 뜻 힌트: ${entry[1]}`, 'var(--gold)');
-  this.disabled = true;
-  this.textContent = '💡 힌트 사용됨';
-  this.style.opacity = '0.5';
+  setFeedback(`💡 뜻: ${entry[1]}`, 'var(--gold)');
 };
 
 document.addEventListener('keydown', e=>{
